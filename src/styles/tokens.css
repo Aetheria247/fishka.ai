@@ -52,13 +52,14 @@
   --note: #fcf5ac;       /* Classes: [EXPERIMENTAL], [OPEN QUESTION], highlights */
   --note-quiet: #ede4a6; /* Classes (quieted for prose/code) */
   --sun: #fffdde;        /* Sunlight: tree connector traces */
+  --guild: #fff9c9;      /* Butter: The Guild — Agency, governance & ledger provenance */
   --error: #f8675c;      /* Coral: errors, diff deletions, Poor CARE failures */
   --string: #f0bad6;     /* String Rose: Base16 syntax strings only (retired from prose) */
 
   /* ── Held (Present in BubbleForge master set — unassigned, do not spend) ── */
   --held-glow: #ffc6eb;
   --held-veil: #ffe6f6;
-  --held-butter: #fff9c9;
+  --held-butter: #fff9c9; /* Alias for --guild (assigned to Agency / The Guild) */
 
   /* ── Typography (Strict 2-font contract + 5-step scale) ── */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

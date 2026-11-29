@@ -97,6 +97,7 @@ code {
 .tone-meta { color: var(--meta); }
 .tone-neutral { color: var(--neutral); }
 .tone-chrome { color: var(--chrome); }
+.tone-guild { color: var(--guild); }
 
 /* ── App Shell ── */
 .site-shell {
@@ -671,12 +672,21 @@ code {
   color: var(--chrome);
 }
 
+.dossier-card--guild {
+  --glow: var(--guild);
+}
+
+.dossier-card--guild:hover .card-title {
+  color: var(--guild);
+}
+
 .telemetry-box--header,
 .telemetry-box--media,
 .telemetry-box--wire,
 .telemetry-box--vault,
 .telemetry-box--truth,
 .telemetry-box--chrome,
+.telemetry-box--guild,
 .telemetry-box--note {
   border-left: 3px solid var(--accent);
 }
@@ -687,6 +697,7 @@ code {
 .telemetry-box--vault  { --accent: var(--vault); }
 .telemetry-box--truth  { --accent: var(--truth); }
 .telemetry-box--chrome { --accent: var(--chrome); }
+.telemetry-box--guild  { --accent: var(--guild); }
 .telemetry-box--note   { --accent: var(--note); }
 
 .telemetry-box--flush {
@@ -1270,6 +1281,7 @@ code {
 
 .law-callout--truth  { --glow: var(--truth); }
 .law-callout--chrome { --glow: var(--chrome); }
+.law-callout--guild  { --glow: var(--guild); }
 .law-callout--vault  { --glow: var(--vault); }
 .law-callout--media  { --glow: var(--media); }
 .law-callout--wire   { --glow: var(--wire); }
@@ -1277,9 +1289,71 @@ code {
 
 .law-callout--truth .law-discipline  { color: var(--truth); }
 .law-callout--chrome .law-discipline { color: var(--chrome); }
+.law-callout--guild .law-discipline  { color: var(--guild); }
 .law-callout--vault .law-discipline  { color: var(--vault); }
 .law-callout--media .law-discipline  { color: var(--media); }
 .law-callout--wire .law-discipline   { color: var(--wire); }
+
+.essay-subhead {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--header-3);
+  letter-spacing: -0.01em;
+}
+
+/* ── Framed Interactive Demo Slot (e.g. SPEC-0006 Rust/Wasm Simulator) ── */
+.demo-slot {
+  --slot-accent: var(--guild);
+  margin: 0.45rem 0;
+  background: var(--canvas);
+  border: 1px dashed color-mix(in srgb, var(--slot-accent) 52%, var(--line));
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.demo-slot--guild  { --slot-accent: var(--guild); }
+.demo-slot--chrome { --slot-accent: var(--chrome); }
+.demo-slot--truth  { --slot-accent: var(--truth); }
+.demo-slot--media  { --slot-accent: var(--media); }
+.demo-slot--wire   { --slot-accent: var(--wire); }
+
+.demo-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+}
+
+.demo-slot-eyebrow {
+  font-weight: 700;
+}
+
+.demo-slot-status {
+  font-weight: 600;
+}
+
+.demo-slot-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--neutral);
+}
+
+.demo-slot-body {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--secondary);
+  line-height: 1.65;
+}
 
 .law-sub {
   margin: 0.7rem 0 0;

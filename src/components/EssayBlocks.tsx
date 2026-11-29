@@ -28,6 +28,14 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
           )
         }
 
+        if (block.type === 'subhead') {
+          return (
+            <h3 key={`subhead-${idx}`} className="essay-subhead">
+              {block.text}
+            </h3>
+          )
+        }
+
         if (block.type === 'standout') {
           return (
             <p key={`standout-${idx}`} className="essay-standout">
@@ -71,6 +79,24 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
 
         if (block.type === 'doc-processing') {
           return <DocProcessingDemo key={`dp-${idx}`} />
+        }
+
+        if (block.type === 'demo-slot') {
+          const tone = block.tone ?? 'guild'
+          return (
+            <div key={`slot-${idx}`} className={`demo-slot demo-slot--${tone}`}>
+              <div className="demo-slot-head">
+                <span className={`demo-slot-eyebrow tone-${tone}`}>
+                  {block.eyebrow}
+                </span>
+                <span className="demo-slot-status tone-note">{block.status}</span>
+              </div>
+              <div className="demo-slot-title">{block.title}</div>
+              <p className="demo-slot-body">
+                <RichText text={block.body} onNavigate={onNavigate} />
+              </p>
+            </div>
+          )
         }
 
         if (block.type === 'grid') {

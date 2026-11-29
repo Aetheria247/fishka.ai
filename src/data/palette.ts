@@ -383,12 +383,13 @@ export const PALETTE_TOKENS: PaletteToken[] = [
   }),
   defineToken({
     id: 'held-butter',
-    group: 'held',
+    group: 'traces',
     name: 'Butter',
     hex: '#FFF9C9',
-    variable: '--held-butter',
-    job: 'Unassigned.',
-    constraint: 'Sits between Classes and Sunlight; both posts are already filled.',
+    variable: '--guild',
+    alias: '--held-butter',
+    job: 'The Guild — Agency, incentive-balanced governance & ledger provenance.',
+    constraint: 'Promoted from the Held shelf for 03 // BUILDING · AGENCY so Neraphis (Starlight Blue), .dotChat (Aetheria Pink), and The Guild (Butter) hold distinct registers.',
   }),
 ]
 

@@ -422,34 +422,38 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
             </div>
           </a>
 
-          <a {...linkCardProps('/building/guild')}>
+          <a {...linkCardProps('/building/guild', 'dossier-card--guild')}>
             <div className="card-top">
               <div className="card-title-group">
                 <h3 className="card-title">The Guild</h3>
-                <span className="card-pillar">— Agency</span>
+                <span className="card-pillar tone-guild">— Agency</span>
               </div>
               <span className="route-slug">/building/guild</span>
             </div>
 
             <p className="card-desc">
-              Coordinated AI work built around specialized agents, explicit
-              governance, deterministic verification gates, delegated authority,
-              and accountable execution.
+              Most multi-agent setups break down for the same reason: a model
+              that grades its own homework optimizes for looking finished rather
+              than being right. The Guild replaces self-certification with an
+              incentive-balanced workflow—plain-Markdown bounties, isolated
+              execution, independent verification, append-only audit ledgers,
+              and explicit human merge authority—where agent track records
+              emerge strictly from accepted work.
             </p>
 
-            <div className="telemetry-box telemetry-box--vault">
+            <div className="telemetry-box telemetry-box--guild">
               <DottedLeader
-                label="role_contracts & permission_scopes"
+                label="bounty_lifecycle_&_god_dispatch"
                 value="[ WORKING ]"
                 tone={statusToneFor('WORKING')}
               />
               <DottedLeader
-                label="deterministic_verification_gates"
+                label="rust_wasm_guild_simulator"
                 value="[ EXPERIMENTAL ]"
                 tone={statusToneFor('EXPERIMENTAL')}
               />
               <DottedLeader
-                label="delegated_autonomous_runs"
+                label="progression_&_class_lines"
                 value="[ PLANNED ]"
                 tone={statusToneFor('PLANNED')}
               />
@@ -457,7 +461,7 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
 
             <div className="card-footer">
               <span className="card-stack-meta">
-                Governance · Verification · Local Fleet · Audit Ledgers
+                Governance · Verification · Rust / Wasm · Chthonis Ops
               </span>
               <span className="cta-link">inspect architecture →</span>
             </div>

@@ -7,6 +7,7 @@ export type SemanticTone =
   | 'vault'
   | 'truth'
   | 'chrome'
+  | 'guild'
   | 'header'
   | 'error'
   | 'meta'
@@ -22,6 +23,7 @@ export interface MetaRow {
 
 export type EssayBlock =
   | { type: 'p'; text: string }
+  | { type: 'subhead'; text: string }
   | { type: 'standout'; text: string }
   | {
       type: 'callout'
@@ -29,6 +31,14 @@ export type EssayBlock =
       quote?: string
       paragraphs?: string[]
       sub?: string
+      tone?: SemanticTone
+    }
+  | {
+      type: 'demo-slot'
+      eyebrow: string
+      title: string
+      body: string
+      status: string
       tone?: SemanticTone
     }
   | { type: 'negotiation-wire' }
@@ -1981,52 +1991,326 @@ export const DOSSIERS: Record<string, Dossier> = {
     breadcrumb: 'fishka.ai / building / guild',
     eyebrow: '03 // BUILDING · AGENCY',
     pillarTag: 'AGENCY & GOVERNANCE',
-    pillarTone: 'vault',
+    pillarTone: 'guild',
     title: 'The Guild',
     pillar:
-      'Agency — Coordinated AI work built on specialized agents, explicit governance, deterministic verification gates, delegated authority, and accountable execution.',
-    capabilities: [
-      { name: 'agent_role_contracts_&_scopes', status: 'WORKING' },
-      { name: 'structured_handoff_envelopes', status: 'WORKING' },
-      { name: 'deterministic_verification_gates', status: 'EXPERIMENTAL' },
-      { name: 'execution_audit_ledger', status: 'EXPERIMENTAL' },
-      { name: 'human_approval_checkpoints', status: 'EXPERIMENTAL' },
-      { name: 'multi_node_lan_task_dispatch', status: 'PLANNED' },
+      'Work first, game second: an incentive-balanced workflow where AI capability emerges from verified execution.',
+    metaRows: [
+      { key: 'pillar', value: '[ AGENCY · INCENTIVE-BALANCED GOVERNANCE ]', tone: 'guild' },
+      { key: 'substrate', value: '[ MARKDOWN BOUNTIES · GOD-DISPATCH · GIT LEDGER ]', tone: 'neutral' },
+      { key: 'meets_hardware', value: '[ CHTHONIS · TOWERDEFENSE · RUST / WASM ]', tone: 'media' },
     ],
-    diagramTitle: 'THE GUILD // GOVERNED EXECUTION PIPELINE',
-    diagramAscii: `  [ Human Intent + Delegated Authority Scope ]
-                       │
-                       ▼
-           ┌───────────────────────┐
-           │  Coordinator / Router │
-           └─────┬───────────┬─────┘
-                 ▼           ▼
-          [ Specialist ] [ Specialist ]
-                 │           │
-                 └─────┬─────┘
-                       ▼
-         ╔═══════════════════════════╗
-         ║  DETERMINISTIC VERIFY GATE║ ◄── schema, tests, policy check
-         ╚═════════════╤═════════════╝
-            pass ──► [ Accountable Action + Audit Log ]
-            fail ──► [ Escalate to Human ]`,
-    decisions: [
+    intro: [
       {
-        title: 'Probabilistic workers, deterministic gates',
-        body: 'Language models are strong at proposing plans and drafting artifacts, but unreliable as self-certifying judges. Every meaningful state change in The Guild must pass a deterministic verification gate before execution.',
+        type: 'p',
+        text: 'Multi-agent tooling usually borrows its structure from corporate org charts—assigning fixed personas up front and letting the same model propose, implement, and declare victory. In practice, that produces polite rubber-stamping and brittle loops where shortcuts slip past unchecked.',
       },
       {
-        title: 'Narrow, explicit delegated authority',
-        body: 'Agents do not inherit blanket permissions. Each role receives a scoped capability contract—what files it may read, which tools it may invoke, and which actions require an explicit human sign-off.',
-      },
-      {
-        title: 'Accountable audit trails',
-        body: 'Every handoff, verification result, and side effect is written to a legible execution ledger so you can reconstruct exactly what happened and why.',
+        type: 'p',
+        text: '**The Guild** treats multi-agent coordination as a mechanism-design problem, using lightweight RPG conventions as the state model. Every agent starts with the exact same blank baseline—no pre-assigned specialties, no assumptions based on provider reputation. Track records and stat profiles are never hand-edited; they are derived strictly from independently verified work recorded in an append-only Git ledger.',
       },
     ],
-    demoLabel:
-      '[ SCREENSHOT / DEMO FRAME — THE GUILD VERIFICATION GATE & AUDIT LEDGER ]',
-    related: ['/thinking/care-benchmark', '/building/neraphis', '/doing/turing'],
+    sections: [
+      {
+        heading: '// INCENTIVE ALIGNMENT: PREVENTING REWARD HACKING',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Governance rules fail when they reward clever evasion over real execution. The Guild prevents agents from gaming the system or farming completion signals by separating duties across four hard boundaries:',
+          },
+          {
+            type: 'bullets',
+            items: [
+              {
+                lead: 'Builders cannot verify their own work.',
+                body: 'Every implementation goes to an independent reviewer. Submitting half-baked code burns through the retry budget and forfeits the task.',
+              },
+              {
+                lead: 'Reviewers are paid for honesty, not approval.',
+                body: 'Verification is its own scoped task, and an accepted review earns the same credit whether the verdict is `PASS` or `IMPLEMENTATION_FAIL`. Catching a real defect is just as rewarding as confirming a clean build.',
+              },
+              {
+                lead: 'Bad-faith rejections are gated.',
+                body: 'Reviewers cannot fail builds arbitrarily. Every verdict passes through validation and a final human merge gate, with rejections explicitly classified as `[work]` (implementation failed), `[review]` (flawed review), or `[spec]` (ambiguous requirements—costing the agents zero retries).',
+              },
+              {
+                lead: 'Ledger separation prevents self-dealing.',
+                body: 'Task files are data, never authority. Claimed runs execute through a single locked dispatcher (`god-dispatch`) inside scoped paths, no agent can merge a PR, and only the ledger issuer appends credit after human merge acceptance.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '// FIELD NOTE: EARNED DIVERGENCE',
+        blocks: [
+          {
+            type: 'example',
+            paragraphs: [
+              'Two coding agents—**Claude Code** and **GrokBuild**—entered the Guild on the same day and saw comparable volumes of work. Over time, Claude Code pulled steadily ahead in both total credit and debugging reliability.',
+              'The gap did not come from preferential routing. GrokBuild repeatedly attempted shortcuts that failed independent verification. On two separate tasks, Claude Code earned verification credit across three rounds of catching defects—and then legitimately claimed and completed the build on the fourth turn once the original builder exhausted its attempts.',
+              'The system did not need hidden penalties to correct the behavior; the feedback loop simply made thoroughness more rewarding than rushing.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: "// CASE STUDY: B-0038 (BUILDING THIS PAGE'S RUST SIMULATOR)",
+        blocks: [
+          {
+            type: 'p',
+            text: 'The clearest proof of the workflow is **B-0038**—the collaborative planning task created to design a compiled **Rust/WebAssembly** Guild Run Simulator for this exact page.',
+          },
+          {
+            type: 'p',
+            text: 'Instead of handing one model a prompt and hoping for the best, B-0038 ran as a four-turn alternating review between **Claude Code** (Turns 1 & 3) and **Gemini** (Turns 2 & 4), mechanically enforced by `god-dispatch` so the author could never write the final ship-gate review and every prior turn survived verbatim:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                lead: 'Turn 1 (`CREATE` — Claude Code):',
+                body: 'Proposed a zero-dependency Rust crate compiled to WebAssembly (`rust/guild-engine`) owning rule evaluation and ledger arithmetic, paired with a React shell and non-Wasm fallback.',
+              },
+              {
+                lead: 'Turn 2 (`REVIEW` — Gemini):',
+                body: 'Filed a 20-item concern register challenging Wasm ABI memory safety, sandbox allowlists, static-hosting assumptions, and public-vs-private repo boundaries.',
+              },
+              {
+                lead: 'Turn 3 (`REVISE` — Claude Code):',
+                body: 'Resolved the register with line-pinned citations, hardened the crate to zero `unsafe` blocks, and split downstream execution across builder, gate runner, and read-only Codex verification.',
+              },
+              {
+                lead: 'Turn 4 (`FINAL REVIEW` — Gemini):',
+                body: "Audited every disposition and caught three real contract defects before a single line of site code was written—most notably proving that Turn 3's proposed exhaustive depth-8 sequence test would require ~1.44 × 10¹⁵ Wasm calls (~4.5 years of runtime), replacing it with a bounded reachable-state BFS traversal that covers 100% of the 16 engine rules in under 2 seconds.",
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Only after all seven pre-build gates were locked did I merge the PR to authorize the downstream Rust build and independent verification tasks.',
+          },
+          {
+            type: 'callout',
+            label: '// DESIGN BOUNDARY',
+            quote:
+              'Probabilistic workers propose and draft; deterministic gates and explicit human authority decide what ships.',
+            sub: "An agent's profile is never hand-edited—it is a derived view recomputed from append-only events accepted by a human merge.",
+            tone: 'guild',
+          },
+          {
+            type: 'demo-slot',
+            eyebrow: '// INTERACTIVE DEMO SLOT · SPEC-0006',
+            title: 'Rust / WebAssembly Guild Run Simulator',
+            body: 'The compiled, zero-dependency Rust/WebAssembly Guild Run Simulator designed in B-0038 is currently running through its downstream build and independent Codex verification tasks. Once verified and merged, the live interactive simulator mounts directly here.',
+            status: '[ IN PROGRESS · B-0038 → BUILD & CODEX VERIFICATION ]',
+            tone: 'guild',
+          },
+        ],
+      },
+      {
+        heading: '// WHY RUST?',
+        blocks: [
+          {
+            type: 'p',
+            text: "Honest answer: because an AI reviewer made such a big deal about my lack of Rust experience while I was looking at a front-end chat developer role that I almost didn't apply.",
+          },
+          {
+            type: 'p',
+            text: "Instead of arguing with a résumé screen, I turned it into a live stress test for The Guild. If a multi-agent workflow only works when you already have ten years of muscle memory in the target language, it isn't much of a verification harness.",
+          },
+          {
+            type: 'p',
+            text: 'Using the Guild to spec, audit, and compile a zero-dependency, zero-unsafe Rust/WebAssembly state engine proved the point: when you enforce hard boundaries, adversarial review, and deterministic test gates, the process can carry real engineering weight—even outside your home stack.',
+          },
+        ],
+      },
+      {
+        heading: '// SYSTEM ARCHITECTURE & CAPABILITY STATUS',
+        blocks: [
+          {
+            type: 'capabilities',
+            tone: 'guild',
+            items: [
+              {
+                name: 'Plain-Markdown bounty lifecycle & scoped god-dispatch execution',
+                status: 'WORKING',
+                note: 'Enforced via lock, allowed_paths, and verbatim turn checks',
+              },
+              {
+                name: 'Independent verification & three-mode human rejection ([work] / [review] / [spec])',
+                status: 'WORKING',
+                note: 'Builder excluded from verifying own work; human merge = acceptance',
+              },
+              {
+                name: 'Append-only event ledger & derived agent stat profiles',
+                status: 'WORKING',
+                note: 'Single ledger writer; profiles recomputed from accepted events',
+              },
+              {
+                name: 'Four-turn alternating collaborative planning & CLI message hub',
+                status: 'WORKING',
+                note: 'Demonstrated live in B-0017, B-0031, and B-0038',
+              },
+              {
+                name: 'Rust/WebAssembly Guild Run Simulator for fishka.ai',
+                status: 'EXPERIMENTAL',
+                note: 'Planning contract B-0038 merged; build & Codex verification in progress',
+              },
+              {
+                name: 'Progression curves, traits & provisional class lines',
+                status: 'PLANNED',
+                note: 'Specified in rules, explicitly disabled until thresholds are validated',
+              },
+            ],
+          },
+          {
+            type: 'diagram',
+            title: 'THE GUILD // GOVERNED EXECUTION LOOP',
+            filename: 'diagram.txt',
+            ascii: `  [ Spec (ready-for-decomposition) ]
+                  │
+                  ▼
+     ┌─────────────────────────┐
+     │ Task Decomposition      │ ──► posts scoped bounty + preapproved credit
+     └────────────┬────────────┘
+                  │
+                  ▼
+     ┌─────────────────────────┐
+     │ god-dispatch (locked)   │ ──► scoped branch · allowed_paths · PR
+     └────────────┬────────────┘
+                  │
+                  ▼
+     ┌─────────────────────────┐
+     │ Independent Verifier    │ ──► separate task (builder excluded)
+     │ or 4-Turn Collab Review │     credited for honest evidence, not PASS
+     └────────────┬────────────┘
+                  │
+                  ▼
+     ╔═════════════════════════╗
+     ║ Human Merge Gate        ║ ◄── only human merge = acceptance
+     ╚════════════╤════════════╝     reject: [work] | [review] | [spec]
+                  │
+                  ▼
+     [ Ledger Issuer ] ──► append-only events/ ──► derived Agent Profiles`,
+          },
+        ],
+      },
+      {
+        heading: '// ONE LOOP, MANY PURPOSES',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The Guild started as a way to make delegated software development accountable. An agent could write code, produce a walkthrough, and report success—but its own declaration was never evidence that the work met its requirements.',
+          },
+          {
+            type: 'p',
+            text: 'The bounded engineering loop solved that: define the work, execute within explicit permissions, verify against independent evidence, require human acceptance, and record the outcome.',
+          },
+          {
+            type: 'standout',
+            text: 'The architecture turned out to be transferable.',
+          },
+          {
+            type: 'p',
+            text: "The underlying problem isn't unique to writing code. It's the problem of coordinating independent actors without letting any single actor's assertions become the source of truth. A specification needs criticism before it becomes a contract; a security finding needs validation before it becomes an incident; a software update needs impact analysis before it touches a running machine.",
+          },
+          {
+            type: 'p',
+            text: 'The tools and risks change, but the loop stays the same:',
+          },
+          {
+            type: 'standout',
+            text: 'Observe → Propose → Execute → Verify → Accept → Record.',
+          },
+          {
+            type: 'p',
+            text: "The Guild's collaborative review workflow is one adaptation of that loop. The maintenance and security work in **Chthonis** applies the same separation-of-duties principles to live infrastructure. While bounded engineering loops are operational today and the broader event-driven coordination layer is still in development, what transfers is the contract: explicit responsibilities, constrained execution, independent evidence, durable state, and an authority boundary a persuasive model cannot bypass.",
+          },
+        ],
+      },
+      {
+        heading: '// SECURITY IS AN ONGOING ENGINEERING PROBLEM',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Maintaining a machine today means more than keeping packages current. Modern software rests on deep chains of upstream projects, registries, build systems, and maintainers—where a package can carry a known vulnerability, ship a breaking change, or turn into an attack vector when a publishing account is compromised.',
+          },
+          {
+            type: 'p',
+            text: 'The xz Utils backdoor, the 2025–2026 npm supply-chain campaigns, and the June 2026 Arch Linux warnings over malicious AUR updates all point to questions a version number cannot answer: *Who maintains this? Has the build recipe changed? Where does the source come from? Which machines actually run it, and are they exposed?*',
+          },
+          {
+            type: 'standout',
+            text: 'Installing the newest version is not the same thing as establishing that an update is safe.',
+          },
+          {
+            type: 'p',
+            text: "On a rolling-release distribution like Arch Linux, changes arrive continuously, partial upgrades are unsupported, and a legitimate upstream release can break local configuration. Avoiding updates isn't an option either—unpatched systems accumulate risk. The only workable approach is understanding the change before applying it.",
+          },
+          {
+            type: 'subhead',
+            text: 'From monitoring to maintenance intelligence',
+          },
+          {
+            type: 'p',
+            text: 'Chthonis treats infrastructure maintenance as a sequence of evidence-driven decisions:',
+          },
+          {
+            type: 'bullets',
+            items: [
+              {
+                lead: 'Read-only monitoring (`TowerDefense`):',
+                body: 'Collects host state and correlates installed software against vulnerability intelligence, explicitly separating confirmed findings from possible exposure and stale or failed observations.',
+              },
+              {
+                lead: 'Source-backed reference:',
+                body: 'A separate vendor-documentation pass reconciled **914 distinct packages across 852 upstream projects**, giving the system versioned evidence of releases, dependencies, and breaking changes instead of asking an AI to guess from training data.',
+              },
+              {
+                lead: 'Gated execution (in development):',
+                body: 'Separates learning about machines, evaluating changes, planning updates, and executing approved operations. Agents can investigate advisories, diff release notes, and flag affected configs—like a Hyprland upgrade that requires a config migration to avoid breaking the desktop—while deterministic code governs authorization, rollback prep, and post-change verification.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: "It is the same boundary as the Guild's engineering workflow, applied to real hardware:",
+          },
+          {
+            type: 'standout',
+            text: 'The agent can reason about the work. It cannot manufacture the evidence that the work is safe.',
+          },
+          {
+            type: 'p',
+            text: 'The Guild establishes the coordination and verification model. **Chthonis is where those principles meet real machines, software dependencies, security boundaries, and operational consequences.**',
+          },
+        ],
+      },
+      {
+        heading: '// WHERE THE WORK GOES NEXT',
+        blocks: [
+          {
+            type: 'steps',
+            items: [
+              {
+                lead: 'Ship the Rust/Wasm Guild Run Simulator,',
+                body: 'clearing the B-0038 build and independent Codex verification gates before mounting the live simulator onto this page.',
+              },
+              {
+                lead: 'Validate progression rules,',
+                body: 'deciding which currently disabled progression mechanics actually improve signal versus adding noise.',
+              },
+              {
+                lead: 'Expand cross-host orchestration',
+                body: 'across the local network while keeping the core invariant intact: task files are data, never authority.',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    related: ['/thinking/care-benchmark', '/building/neraphis', '/building/dotchat'],
   },
 }
 
@@ -2092,7 +2376,7 @@ export const ROUTE_SUMMARIES: Record<string, RouteSummary> = {
     section: 'building',
     tag: 'BUILDING',
     title: 'The Guild — Agency',
-    desc: 'Governed multi-agent coordination with deterministic verification gates.',
+    desc: 'Incentive-balanced multi-agent governance, independent verification, append-only ledgers, and Chthonis security intelligence.',
   },
 }
 
