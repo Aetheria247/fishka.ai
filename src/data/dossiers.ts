@@ -33,6 +33,7 @@ export type EssayBlock =
     }
   | { type: 'negotiation-wire' }
   | { type: 'context-cascade' }
+  | { type: 'doc-processing' }
   | { type: 'grid'; items: { num: string; title: string; body: string }[] }
   | { type: 'example'; paragraphs: string[] }
   | { type: 'links'; items: { system: string; route: string; body: string }[] }
@@ -972,6 +973,7 @@ export const DOSSIERS: Record<string, Dossier> = {
               },
             ],
           },
+          { type: 'doc-processing' },
         ],
       },
       {

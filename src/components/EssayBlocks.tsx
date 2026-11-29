@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react'
 import { statusToneFor, type EssayBlock } from '../data/dossiers'
 import { ContextCascadeDemo } from './ContextCascadeDemo'
+import { DocProcessingDemo } from './DocProcessingDemo'
 import { NegotiationWireDemo } from './NegotiationWireDemo'
 import { RichText } from './RichText'
 
@@ -66,6 +67,10 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
 
         if (block.type === 'context-cascade') {
           return <ContextCascadeDemo key={`cc-${idx}`} />
+        }
+
+        if (block.type === 'doc-processing') {
+          return <DocProcessingDemo key={`dp-${idx}`} />
         }
 
         if (block.type === 'grid') {
