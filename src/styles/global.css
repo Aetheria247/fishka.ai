@@ -936,16 +936,53 @@ code {
   font-style: italic;
 }
 
-.chewy-grid {
+.who-card--chewy {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.15rem;
-  align-items: center;
+  gap: 1.35rem;
+  align-items: start;
+  padding: 1.5rem;
+  background: var(--inset);
+  border-color: color-mix(in srgb, var(--note) 36%, var(--elevated));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--note) 12%, transparent),
+    0 0 16px color-mix(in srgb, var(--note) 9%, transparent);
 }
 
-@media (min-width: 640px) {
-  .chewy-grid {
-    grid-template-columns: 7fr 5fr;
+.who-chewy-media {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--note) 36%, var(--elevated));
+  background: var(--canvas);
+}
+
+.who-chewy-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.who-chewy-content {
+  min-width: 0;
+}
+
+@media (min-width: 680px) {
+  .who-card--chewy {
+    grid-template-columns: minmax(260px, 39%) minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: center;
+    padding: 1.65rem;
+  }
+
+  .who-chewy-media {
+    max-width: none;
+    margin: 0;
   }
 }
 

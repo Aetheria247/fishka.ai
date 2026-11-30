@@ -579,29 +579,33 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
           </div>
 
           {/* Chewy */}
-          <div className="who-card">
-            <div className="card-top">
-              <span className="who-eyebrow tone-note" style={{ marginBottom: 0 }}>
-                // EXECUTIVE LEADERSHIP
-              </span>
-              <span className="tone-media" style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-2xs)' }}>
-                [ ON DUTY ]
-              </span>
+          <div className="who-card who-card--chewy">
+            <div className="who-chewy-media">
+              <img
+                src="/images/chewy.webp"
+                alt="Portrait of Chewy, goldendoodle and Executive Director of Snacks and Workplace Interruptions"
+                className="who-chewy-photo"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <h3 className="who-title">Chewy</h3>
-            <p className="who-role">
-              Executive Director of Snacks and Workplace Interruptions
-            </p>
 
-            <div className="chewy-grid">
-              <div className="media-frame media-frame--note">
-                <span className="media-frame-label tone-note">
-                  [ PHOTO // CHEWY — GOLDENDOODLE, ON DUTY ]
+            <div className="who-chewy-content">
+              <div className="card-top">
+                <span className="who-eyebrow tone-note" style={{ marginBottom: 0 }}>
+                  // EXECUTIVE LEADERSHIP
                 </span>
-                <span className="media-frame-sub">
-                  portrait slot · non-negotiable
+                <span
+                  className="tone-media"
+                  style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-2xs)' }}
+                >
+                  [ ON DUTY ]
                 </span>
               </div>
+              <h3 className="who-title">Chewy</h3>
+              <p className="who-role">
+                Executive Director of Snacks and Workplace Interruptions
+              </p>
 
               <div className="telemetry-box telemetry-box--note telemetry-box--flush">
                 <div className="telemetry-heading">live_telemetry</div>
