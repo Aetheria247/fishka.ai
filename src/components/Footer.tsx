@@ -98,6 +98,12 @@ export function Footer({ route, onNavigate, onNavigateSection }: FooterProps) {
               <span className="tree-trace">└──</span>
               <a {...sectionProps('who')}>who/</a>
             </div>
+            <div className="tree-children">
+              <div>
+                <span className="tree-trace">└──</span>
+                <a {...linkProps('/who/chthonis')}>chthonis/</a>
+              </div>
+            </div>
           </div>
         </div>
 

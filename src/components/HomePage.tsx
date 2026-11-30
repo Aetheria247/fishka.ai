@@ -526,33 +526,52 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
           </div>
 
           {/* Chthonis — Vault / Security Ops Register (Dream Blue) */}
-          <div className="who-card who-card--vault">
-            <div className="card-top">
-              <span className="who-eyebrow tone-vault" style={{ marginBottom: 0 }}>
-                // HOME INFRASTRUCTURE &amp; OPS
-              </span>
-              <span className="tone-media" style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-2xs)' }}>
-                [ LAN · SELF-HOSTED ]
-              </span>
-            </div>
-            <h3 className="who-title">Chthonis</h3>
-            <p className="card-desc">
-              None of these local-first experiments live in the abstract. They run
-              on <strong>Chthonis</strong>—the home infrastructure, Arch Linux
-              nodes, local inference hardware, maintenance scripts, and security
-              operations I have assembled and maintained myself. Running your own
-              iron keeps your abstractions honest.
-            </p>
+          <a
+            {...linkCardProps('/who/chthonis', 'who-card who-card--vault who-card--chthonis')}
+          >
+            <div className="who-chthonis-grid">
+              <div className="who-chthonis-visual">
+                <img
+                  src="/images/chthonis/mascot.webp"
+                  alt="Chthonis Arch mascot"
+                  className="who-chthonis-mascot"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="who-chthonis-sprites" aria-hidden="true">
+                  <img src="/images/chthonis/blue.webp" alt="" loading="lazy" decoding="async" />
+                  <img src="/images/chthonis/tessi.webp" alt="" loading="lazy" decoding="async" />
+                  <img src="/images/chthonis/bubble.webp" alt="" loading="lazy" decoding="async" />
+                  <img src="/images/chthonis/eggs.webp" alt="" loading="lazy" decoding="async" />
+                </div>
+              </div>
 
-            <div className="media-frame media-frame--vault">
-              <span className="media-frame-label tone-vault">
-                [ PHOTO // CHTHONIS RACK &amp; WORKSPACE ]
-              </span>
-              <span className="media-frame-sub">
-                16:9 hardware &amp; desk environment frame
-              </span>
+              <div className="who-chthonis-body">
+                <div className="card-top">
+                  <span className="who-eyebrow tone-vault" style={{ marginBottom: 0 }}>
+                    // HOME INFRASTRUCTURE &amp; OPS
+                  </span>
+                  <span className="route-slug">/who/chthonis</span>
+                </div>
+                <h3 className="who-title">Chthonis</h3>
+                <p className="card-desc">
+                  None of these local-first experiments live in the abstract. They
+                  run on <strong>Chthonis</strong>—the Arch Linux fleet, Neon
+                  Unicorn visual grammar, shared Drydock storage, deterministic
+                  telemetry collectors, and advisory security ops I have assembled
+                  and maintained myself. Running your own iron keeps your
+                  abstractions honest.
+                </p>
+
+                <div className="card-footer">
+                  <span className="card-stack-meta">
+                    Arch Linux · Blue · Tessi · BubbleForge · FishTank · Eggs
+                  </span>
+                  <span className="cta-link">explore infrastructure →</span>
+                </div>
+              </div>
             </div>
-          </div>
+          </a>
 
           {/* CLYDE */}
           <div className="who-card who-card--cryptic">

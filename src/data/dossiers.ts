@@ -45,6 +45,35 @@ export type EssayBlock =
   | { type: 'context-cascade' }
   | { type: 'doc-processing' }
   | { type: 'guild-simulator' }
+  | { type: 'chthonis-arch' }
+  | {
+      type: 'neon-unicorn-showcase'
+      imageSrc: string
+      imageAlt: string
+      caption: string
+      swatches: { name: string; hex: string; role: string }[]
+    }
+  | {
+      type: 'fleet-cards'
+      items: {
+        name: string
+        alias: string
+        roleTag: string
+        specs: string
+        desc: string
+        accent: string
+        status: 'ONLINE' | 'COMING SOON'
+        sprite?: string
+      }[]
+    }
+  | {
+      type: 'rack-showcase'
+      imageSrc: string
+      imageAlt: string
+      title: string
+      summary: string
+      cables: { label: string; color: string }[]
+    }
   | { type: 'grid'; items: { num: string; title: string; body: string }[] }
   | { type: 'example'; paragraphs: string[] }
   | { type: 'links'; items: { system: string; route: string; body: string }[] }
@@ -122,7 +151,7 @@ export interface DoingDossier {
 export interface BuildingDossier {
   kind: 'building'
   route: string
-  section: 'building'
+  section: 'building' | 'who'
   slug: string
   breadcrumb: string
   eyebrow: string
@@ -2327,6 +2356,356 @@ export const DOSSIERS: Record<string, Dossier> = {
     ],
     related: ['/thinking/care-benchmark', '/building/neraphis', '/building/dotchat'],
   },
+
+  '/who/chthonis': {
+    kind: 'building',
+    route: '/who/chthonis',
+    section: 'who',
+    slug: 'chthonis',
+    breadcrumb: 'fishka.ai / who / chthonis',
+    eyebrow: '04 // WHO · INFRASTRUCTURE',
+    pillarTag: 'INFRASTRUCTURE & OPS',
+    pillarTone: 'vault',
+    title: 'Chthonis',
+    pillar: 'Many machines. One environment.',
+    metaRows: [
+      { key: 'scope', value: '[ PERSONAL AI LAB · ARCH LINUX FLEET ]', tone: 'vault' },
+      { key: 'telemetry', value: '[ CHTHONIS.COLLECTOR/V2 · TOWERDEFENSE · RESTIC ]', tone: 'media' },
+      { key: 'posture', value: '[ READ-ONLY COLLECTORS · HUMAN UPGRADE GATE ]', tone: 'header' },
+    ],
+    intro: [
+      {
+        type: 'p',
+        text: 'Chthonis is my personal AI development environment: a distributed collection of workstations, dedicated compute, shared storage, and automated telemetry built on Arch Linux.',
+      },
+      {
+        type: 'p',
+        text: 'It began as a handful of personal computers and evolved into an exploration of a bigger question: what does it take to build a computing environment that truly belongs to the individual? From the operating system and visual grammar to the physical rack and security boundaries, Chthonis is where my software philosophy meets real hardware.',
+      },
+      { type: 'chthonis-arch' },
+    ],
+    sections: [
+      {
+        heading: '// 01 · WHY ARCH?',
+        blocks: [
+          {
+            type: 'p',
+            text: "Arch Linux isn't just a line item on a spec sheet—it's the foundation that makes everything else here possible. Instead of inheriting someone else's complete interpretation of an operating system, Arch lets you construct your own environment from the ground up:",
+          },
+          {
+            type: 'bullets',
+            items: [
+              {
+                lead: 'Composability:',
+                body: 'Every layer—from Hyprland and Waybar to the terminal and launcher—is chosen deliberately.',
+              },
+              {
+                lead: 'Transparency:',
+                body: 'You know which services, dependencies, and background processes are running on your machines.',
+              },
+              {
+                lead: 'Consistency:',
+                body: 'The same operating environment and tooling carry across very different hardware.',
+              },
+              {
+                lead: 'Currency:',
+                body: 'Newer kernels, GPU drivers, and AI toolchains arrive continuously without fighting backports.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: "That freedom comes with operational responsibility. Arch doesn't hide the complexity of maintaining a computer; it hands you the controls.",
+          },
+        ],
+      },
+      {
+        heading: '// 02 · BEFORE FISHKA: NEON UNICORN',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Before `fishka.ai` or [.dotChat](/building/dotchat) had a formal [Color Contract](/thinking/color-contract), there was **Neon Unicorn**—the original Base16 visual vocabulary I built for my own desktop.',
+          },
+          {
+            type: 'p',
+            text: "It wasn't just a favorite color scheme; it was a semantic system pairing dark charcoals with Aetheria pinks, warm lavenders, seafoam greens, and accent blues—assigning specific hues to errors (`#FF4FA3`), warnings (`#F9AB79`), classes (`#FCF5AC`), expressions (`#A8FFE8`), and functions (`#80C8FF`). That same visual grammar now runs across Hyprland, Waybar, Vivaldi, `.dotChat`, and even the color-coded patch cables in the physical rack.",
+          },
+          {
+            type: 'neon-unicorn-showcase',
+            imageSrc: '/images/chthonis/desktop.webp',
+            imageAlt: 'Unified Neon Unicorn desktop environment running .dotChat and Waybar',
+            caption:
+              'NEON UNICORN // Original BubbleForge semantic palette extended across compositor, browser, and .dotChat',
+            swatches: [
+              { name: 'Errors', hex: '#FF4FA3', role: 'Errors / Bloom' },
+              { name: 'Warnings', hex: '#F9AB79', role: 'Warnings / Wire' },
+              { name: 'Classes', hex: '#FCF5AC', role: 'Classes / Types' },
+              { name: 'Expressions', hex: '#A8FFE8', role: 'Expressions / OK' },
+              { name: 'Functions', hex: '#80C8FF', role: 'Functions / Links' },
+              { name: 'Keywords', hex: '#F1D3FF', role: 'Keywords / Petal' },
+              { name: 'Special', hex: '#E5A3FF', role: 'Special / Lavender' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '// 03 · MEET THE FLEET',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Chthonis separates responsibilities across specialized machines rather than asking one workstation to do everything.',
+          },
+          {
+            type: 'fleet-cards',
+            items: [
+              {
+                name: 'Blue',
+                alias: 'The Brain',
+                roleTag: 'Orchestration & Core Services',
+                specs: 'AMD Ryzen 7 8745HS · 32GB DDR5 · 1TB NVMe · Arch Linux',
+                desc: 'Primarily headless core node hosting agent orchestration, telemetry timers, and workspace coordination.',
+                accent: '#B378FF',
+                status: 'ONLINE',
+                sprite: '/images/chthonis/blue.webp',
+              },
+              {
+                name: 'Eggs',
+                alias: 'Dedicated AI Compute',
+                roleTag: 'Local Inference & Development',
+                specs: 'Lenovo ThinkStation PGX · NVIDIA GB10 Grace Blackwell · 128GB unified memory',
+                desc: 'Compact, dedicated AI workstation for exploring larger local models and inference workloads.',
+                accent: '#FF81C8',
+                status: 'COMING SOON',
+                sprite: '/images/chthonis/eggs.webp',
+              },
+              {
+                name: 'Tessi',
+                alias: 'The Powerhouse',
+                roleTag: 'GPU Inference & Development',
+                specs: 'Intel Core i5 12th Gen · 128GB DDR4 · RTX 3090 24GB · 2TB NVMe',
+                desc: 'Former gaming rig repurposed for GPU inference, experiments, and heavy local development at the desk.',
+                accent: '#FF81C8',
+                status: 'ONLINE',
+                sprite: '/images/chthonis/tessi.webp',
+              },
+              {
+                name: 'BubbleForge',
+                alias: 'The Wanderer',
+                roleTag: 'Portable Development',
+                specs: 'Framework Laptop 12 · Intel i5-1334U · 32GB DDR5 · 500GB NVMe · Arch Linux',
+                desc: 'Portable daily driver that keeps the full development environment accessible away from the desk.',
+                accent: '#A8D8FF',
+                status: 'ONLINE',
+                sprite: '/images/chthonis/bubble.webp',
+              },
+              {
+                name: 'FishTank',
+                alias: 'Shared Storage',
+                roleTag: 'Repositories & Backups',
+                specs: 'Synology DiskStation DS223j · 2-bay NAS · NFS',
+                desc: 'Centralized network storage supporting shared repositories, working assets, and scheduled backups.',
+                accent: '#42D9C8',
+                status: 'ONLINE',
+              },
+            ],
+          },
+          {
+            type: 'rack-showcase',
+            imageSrc: '/images/chthonis/rack.webp',
+            imageAlt: 'Planned 12U DeskPi RackMate T2 rack enclosure and CyberPower UPS illustration',
+            title: 'Supporting Infrastructure · Planned 12U Rack Configuration',
+            summary:
+              'The core nodes and NAS are being consolidated into a **12U DeskPi RackMate T2** enclosure backed by a **GL.iNet Beryl-7** (Wi-Fi 7 / OpenWrt / 2.5GbE), a **TP-Link** switch, a **CyberPower CP1500PFCLCD** UPS sitting alongside the rack, and color-coded patch cabling.',
+            cables: [
+              { label: 'Violet — Orchestration', color: '#B378FF' },
+              { label: 'Pink — AI Compute', color: '#FF81C8' },
+              { label: 'Aqua — Storage', color: '#42D9C8' },
+              { label: 'Orange — Uplink', color: '#F9AB79' },
+              { label: 'White — Management', color: '#E6E4EB' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '// 04 · MANY MACHINES, ONE SYSTEM',
+        blocks: [
+          {
+            type: 'p',
+            text: "These aren't five isolated computers that happen to share Wi-Fi. They are designed for **environment continuity**—so moving from BubbleForge to Tessi doesn't mean reconstructing a workspace.",
+          },
+          {
+            type: 'bullets',
+            items: [
+              {
+                lead: 'Unified Drydock workspace:',
+                body: 'A consistent directory layout across Arch machines, paired with NFS-backed shared storage to avoid duplicating working data.',
+              },
+              {
+                lead: 'Local-first overrides:',
+                body: 'Machine-local configs accommodate hardware differences without forcing identical setups.',
+              },
+              {
+                lead: 'Private remote access:',
+                body: 'Encrypted overlay networking (Tailscale) keeps the fleet accessible without exposing management ports to the public internet.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '// 05 · THE ROLLING-RELEASE CHALLENGE',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Maintaining one Arch laptop by hand is straightforward. Maintaining a multi-machine fleet with different roles—an always-on server, a GPU rig, a laptop, and dedicated AI hardware—is a real systems engineering problem:',
+          },
+          {
+            type: 'bullets',
+            items: [
+              {
+                lead: 'Running vs. installed state:',
+                body: "Upgrading a kernel or library on disk doesn't protect a process still running the old binary in memory. Checks have to measure what is actually running.",
+              },
+              {
+                lead: 'Official repos vs. the AUR:',
+                body: 'Signed official packages carry Arch Security Tracker metadata; community-maintained AUR `PKGBUILD` recipes carry supply-chain exposure and require read-only inspection before anything is built.',
+              },
+              {
+                lead: 'Breaking upstream configs:',
+                body: 'A legitimate release can still break a working desktop—like Hyprland 0.57 dropping `hyprland.conf` for `hyprland.lua`, or a browser update renaming UI classes targeted by custom CSS.',
+              },
+              {
+                lead: 'The deferral trap:',
+                body: 'Skipping updates to protect uptime quietly stacks hundreds of pending packages and manual-intervention advisories, making the eventual upgrade far riskier than steady maintenance.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '// 06 · OBSERVE, REPORT, DIRECT: THE TELEMETRY PIPELINE & THE WARDER',
+        blocks: [
+          {
+            type: 'p',
+            text: 'When manual administration stopped scaling across machines, the easy mistake would have been handing an AI agent root SSH access and asking it to keep the fleet updated. Instead, Chthonis applies the same separation of duties as [The Guild](/building/guild)—*AI explains, code decides*—split into four layers:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                lead: 'Deterministic Collectors (zero LLM):',
+                body: 'Scheduled read-only Python probes (`SystemdBot`, `ResticBot`, `JournalctlBot`, `ArchBot`, `VendorBot`) collect host state over SSH and deposit schema-validated JSON records (`chthonis.collector/v2`) tied by SHA-256 to raw command output. No model runs shell commands or formats measurements.',
+              },
+              {
+                lead: 'Security Correlation (`TowerDefense`):',
+                body: 'A standalone, read-only scanner correlates live fleet inventory—installed packages, running kernels, non-loopback listeners, loaded libraries, and Python environments—against upstream security feeds (CISA KEV, FIRST EPSS, NVD, OSV, Arch Security Tracker, Cloudflare Radar, and device advisories). Every finding is classified as *confirmed affected*, *possibly affected*, *confirmed fixed*, or *unknown*. Unreachable hosts or stale feeds never get an all-clear; they are marked `NOT VERIFIED`.',
+              },
+              {
+                lead: 'Facts, Briefs, and Publishing Gates (The Librarian):',
+                body: 'A deterministic compiler (`daily_facts`) distills collector and security deposits into daily fleet facts with zero model involvement. **The Librarian** reads those facts—alongside verbatim upstream release notes and config diffs for watched software (Hyprland, kitty, Waybar, Vivaldi, systemd, restic, zsh)—to draft daily summaries and pre-upgrade impact briefs. Deterministic publishing gates then verify every draft, hard-refusing invented numbers, ungrounded citations, or softened host statuses.',
+              },
+              {
+                lead: 'Supervisory Triage (The Warder):',
+                body: "At the top of the loop sits **The Warder**, designed as an advisory Director rather than an autonomous sysadmin. Governed by a single human-edited policy file (`authority.toml`, whose SHA-256 hash is stamped into every decision), The Warder reads the daily report, logs triage decisions into an append-only, hash-chained ledger, and escalates live-host work to me with options and blast radius.",
+              },
+            ],
+          },
+          {
+            type: 'callout',
+            label: '// DESIGN BOUNDARY',
+            quote: 'Capability is not authorization.',
+            sub: 'Agents can collect context, correlate advisories, and draft migration briefs. Deterministic code validates the evidence, and live machine changes remain behind an explicit human gate.',
+            tone: 'vault',
+          },
+        ],
+      },
+      {
+        heading: '// 07 · THE TRUST MODEL',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Running AI agents on personal infrastructure creates three overlapping security surfaces: **infrastructure security** (hosts, storage, private access), **supply-chain security** (package provenance and upstream diffs), and **agentic security** (bounding what an agent can see, write, and request).',
+          },
+          {
+            type: 'p',
+            text: 'Wherever possible, Chthonis enforces trust boundaries in code and tooling rather than prompts:',
+          },
+          {
+            type: 'bullets',
+            items: [
+              {
+                lead: 'Read-only by default:',
+                body: 'Fleet probes run unprivileged and read-only. `ArchBot` inspects cached `PKGBUILD`s without ever building them; `ResticBot` checks backup password file metadata without ever reading or hashing the secrets.',
+              },
+              {
+                lead: 'Mechanical repository guardrails:',
+                body: 'Git pre-commit hooks run automated secret scanning and an append-only immutability guard that blocks modifying or deleting archived reports—even in private repos.',
+              },
+              {
+                lead: 'Explicit human authority:',
+                body: "Escalation approvals in The Warder's decision ledger mechanically refuse to execute inside an agent runtime and must be run from my own terminal. Live-host mutations—upgrades, reboots, firewall edits, service restarts, and policy changes—stay strictly human-owned.",
+              },
+              {
+                lead: 'Zero is data:',
+                body: 'Instruments report empty results, unreachable hosts, and stale feeds explicitly. Silence is never interpreted as health.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '// 08 · OPERATIONAL MATURITY & CONTINUITY',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Chthonis is a working personal laboratory, not a claim of enterprise-scale automation. Keeping what is live separate from what is still in progress is part of the discipline:',
+          },
+          {
+            type: 'capabilities',
+            tone: 'vault',
+            items: [
+              {
+                name: 'Scheduled Restic backups across fleet hosts (FishTank NAS + local Buggout drive)',
+                status: 'WORKING',
+                note: 'Monitored centrally from Blue; catches stale locks, unmounted targets & missed windows',
+              },
+              {
+                name: 'Deterministic read-only fleet collectors (chthonis.collector/v2) & TowerDefense scanner',
+                status: 'WORKING',
+                note: 'Running live on systemd timers across Blue, Tessi, and BubbleForge',
+              },
+              {
+                name: "Daily fact compilation, The Librarian's gated fleet reports & upstream upgrade briefs",
+                status: 'WORKING',
+                note: 'Deterministic publishing gates block invented numbers or softened statuses',
+              },
+              {
+                name: 'Git pre-commit secret scanning & archive immutability guardrails',
+                status: 'WORKING',
+                note: 'Enforced mechanically on every commit',
+              },
+              {
+                name: "The Warder Phase 1 Advisory Director (authority.toml, hash-chained ledger, Warder's Brief)",
+                status: 'EXPERIMENTAL',
+                note: 'Tools, policy, and qualification drills built; awaiting live cron activation',
+              },
+              {
+                name: 'Automated backup restore drills & recovery verification',
+                status: 'PLANNED',
+                note: 'Backups run and freshness is verified; automated restore testing is next',
+              },
+              {
+                name: 'Phase 2 delegated execution & cross-host maintenance bounties',
+                status: 'PLANNED',
+                note: 'Hard-refused in code until advisory trust is proven',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    related: ['/building/guild', '/building/dotchat', '/thinking/color-contract'],
+  },
 }
 
 export const ROUTE_SUMMARIES: Record<string, RouteSummary> = {
@@ -2392,6 +2771,13 @@ export const ROUTE_SUMMARIES: Record<string, RouteSummary> = {
     tag: 'BUILDING',
     title: 'The Guild — Agency',
     desc: 'Incentive-balanced multi-agent governance, independent verification, append-only ledgers, and Chthonis security intelligence.',
+  },
+  '/who/chthonis': {
+    route: '/who/chthonis',
+    section: 'who',
+    tag: 'WHO // INFRA',
+    title: 'Chthonis — Infrastructure',
+    desc: 'Many machines, one environment — Arch Linux fleet, Neon Unicorn visual grammar, deterministic telemetry, and The Warder.',
   },
 }
 

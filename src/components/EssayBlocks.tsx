@@ -1,5 +1,6 @@
 import { Suspense, lazy, type MouseEvent } from 'react'
 import { statusToneFor, type EssayBlock } from '../data/dossiers'
+import { FishTankNasIcon } from './FishTankNasIcon'
 import { RichText } from './RichText'
 
 const NegotiationWireDemo = lazy(() =>
@@ -18,6 +19,11 @@ const DocProcessingDemo = lazy(() =>
   })),
 )
 const GuildSimulator = lazy(() => import('./GuildSimulator/GuildSimulator'))
+const ChthonisArchitectureDemo = lazy(() =>
+  import('./ChthonisArchitectureDemo').then((m) => ({
+    default: m.ChthonisArchitectureDemo,
+  })),
+)
 
 interface EssayBlocksProps {
   blocks: EssayBlock[]
@@ -123,6 +129,137 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
             >
               <GuildSimulator />
             </Suspense>
+          )
+        }
+
+        if (block.type === 'chthonis-arch') {
+          return (
+            <Suspense
+              key={`ch-arch-${idx}`}
+              fallback={
+                <section
+                  className="telemetry-box telemetry-box--vault"
+                  role="region"
+                  aria-label="Chthonis Logical Architecture"
+                >
+                  Loading logical architecture…
+                </section>
+              }
+            >
+              <ChthonisArchitectureDemo />
+            </Suspense>
+          )
+        }
+
+        if (block.type === 'neon-unicorn-showcase') {
+          return (
+            <div key={`nu-${idx}`} className="nu-showcase">
+              <div className="nu-swatch-strip" aria-label="Neon Unicorn semantic syntax swatches">
+                {block.swatches.map((sw) => (
+                  <div key={sw.hex} className="nu-swatch-pill">
+                    <span
+                      className="nu-swatch-dot"
+                      style={{ background: sw.hex }}
+                      aria-hidden="true"
+                    />
+                    <span className="nu-swatch-name">{sw.name}</span>
+                    <span className="nu-swatch-hex">{sw.hex}</span>
+                  </div>
+                ))}
+              </div>
+              <figure className="nu-figure">
+                <img
+                  src={block.imageSrc}
+                  alt={block.imageAlt}
+                  className="nu-desktop-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption className="nu-caption">{block.caption}</figcaption>
+              </figure>
+            </div>
+          )
+        }
+
+        if (block.type === 'fleet-cards') {
+          return (
+            <div key={`fleet-${idx}`} className="fleet-grid">
+              {block.items.map((item) => (
+                <div
+                  key={item.name}
+                  className={`fleet-card${item.status === 'COMING SOON' ? ' is-soon' : ''}`}
+                  style={{ ['--fleet-accent' as string]: item.accent }}
+                >
+                  <div className="fleet-sprite-box">
+                    {item.sprite ? (
+                      <img
+                        src={item.sprite}
+                        alt={`${item.name} — ${item.alias}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <FishTankNasIcon className="fleet-nas-svg" />
+                    )}
+                  </div>
+                  <div className="fleet-card-body">
+                    <div className="fleet-card-top">
+                      <div>
+                        <h3 className="fleet-card-name">
+                          {item.name}{' '}
+                          <span className="fleet-card-alias">— {item.alias}</span>
+                        </h3>
+                        <div className="fleet-card-role">{item.roleTag}</div>
+                      </div>
+                      <span
+                        className={`ch-status-badge ${
+                          item.status === 'COMING SOON' ? 'is-soon' : 'is-online'
+                        }`}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+                    <div className="fleet-card-specs">{item.specs}</div>
+                    <p className="fleet-card-desc">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        }
+
+        if (block.type === 'rack-showcase') {
+          return (
+            <div key={`rack-${idx}`} className="rack-showcase">
+              <div className="rack-art-wrap">
+                <img
+                  src={block.imageSrc}
+                  alt={block.imageAlt}
+                  className="rack-art-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="rack-info">
+                <div className="rack-info-eyebrow">// SUPPORTING INFRASTRUCTURE</div>
+                <h3 className="rack-info-title">{block.title}</h3>
+                <p className="rack-info-summary">
+                  <RichText text={block.summary} onNavigate={onNavigate} />
+                </p>
+                <div className="rack-cables">
+                  {block.cables.map((cable) => (
+                    <span key={cable.label} className="rack-cable-chip">
+                      <span
+                        className="rack-cable-dot"
+                        style={{ background: cable.color }}
+                        aria-hidden="true"
+                      />
+                      {cable.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           )
         }
 
