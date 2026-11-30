@@ -1,9 +1,23 @@
-import type { MouseEvent } from 'react'
+import { Suspense, lazy, type MouseEvent } from 'react'
 import { statusToneFor, type EssayBlock } from '../data/dossiers'
-import { ContextCascadeDemo } from './ContextCascadeDemo'
-import { DocProcessingDemo } from './DocProcessingDemo'
-import { NegotiationWireDemo } from './NegotiationWireDemo'
 import { RichText } from './RichText'
+
+const NegotiationWireDemo = lazy(() =>
+  import('./NegotiationWireDemo').then((m) => ({
+    default: m.NegotiationWireDemo,
+  })),
+)
+const ContextCascadeDemo = lazy(() =>
+  import('./ContextCascadeDemo').then((m) => ({
+    default: m.ContextCascadeDemo,
+  })),
+)
+const DocProcessingDemo = lazy(() =>
+  import('./DocProcessingDemo').then((m) => ({
+    default: m.DocProcessingDemo,
+  })),
+)
+const GuildSimulator = lazy(() => import('./GuildSimulator/GuildSimulator'))
 
 interface EssayBlocksProps {
   blocks: EssayBlock[]
@@ -70,15 +84,46 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
         }
 
         if (block.type === 'negotiation-wire') {
-          return <NegotiationWireDemo key={`nw-${idx}`} />
+          return (
+            <Suspense key={`nw-${idx}`} fallback={null}>
+              <NegotiationWireDemo />
+            </Suspense>
+          )
         }
 
         if (block.type === 'context-cascade') {
-          return <ContextCascadeDemo key={`cc-${idx}`} />
+          return (
+            <Suspense key={`cc-${idx}`} fallback={null}>
+              <ContextCascadeDemo />
+            </Suspense>
+          )
         }
 
         if (block.type === 'doc-processing') {
-          return <DocProcessingDemo key={`dp-${idx}`} />
+          return (
+            <Suspense key={`dp-${idx}`} fallback={null}>
+              <DocProcessingDemo />
+            </Suspense>
+          )
+        }
+
+        if (block.type === 'guild-simulator') {
+          return (
+            <Suspense
+              key={`gs-${idx}`}
+              fallback={
+                <section
+                  className="telemetry-box"
+                  role="region"
+                  aria-label="Guild Run Simulator"
+                >
+                  Loading simulator…
+                </section>
+              }
+            >
+              <GuildSimulator />
+            </Suspense>
+          )
         }
 
         if (block.type === 'demo-slot') {
@@ -89,7 +134,9 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
                 <span className={`demo-slot-eyebrow tone-${tone}`}>
                   {block.eyebrow}
                 </span>
-                <span className="demo-slot-status tone-note">{block.status}</span>
+                <span className={`demo-slot-status tone-${tone}`}>
+                  {block.status}
+                </span>
               </div>
               <div className="demo-slot-title">{block.title}</div>
               <p className="demo-slot-body">

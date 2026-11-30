@@ -449,8 +449,8 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
               />
               <DottedLeader
                 label="rust_wasm_guild_simulator"
-                value="[ EXPERIMENTAL ]"
-                tone={statusToneFor('EXPERIMENTAL')}
+                value="[ WORKING ]"
+                tone={statusToneFor('WORKING')}
               />
               <DottedLeader
                 label="progression_&_class_lines"

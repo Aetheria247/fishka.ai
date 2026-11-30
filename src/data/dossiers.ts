@@ -44,6 +44,7 @@ export type EssayBlock =
   | { type: 'negotiation-wire' }
   | { type: 'context-cascade' }
   | { type: 'doc-processing' }
+  | { type: 'guild-simulator' }
   | { type: 'grid'; items: { num: string; title: string; body: string }[] }
   | { type: 'example'; paragraphs: string[] }
   | { type: 'links'; items: { system: string; route: string; body: string }[] }
@@ -2100,11 +2101,11 @@ export const DOSSIERS: Record<string, Dossier> = {
           },
           {
             type: 'demo-slot',
-            eyebrow: '// INTERACTIVE DEMO SLOT · SPEC-0006',
-            title: 'Rust / WebAssembly Guild Run Simulator',
-            body: 'The compiled, zero-dependency Rust/WebAssembly Guild Run Simulator designed in B-0038 is currently running through its downstream build and independent Codex verification tasks. Once verified and merged, the live interactive simulator mounts directly here.',
-            status: '[ IN PROGRESS · B-0038 → BUILD & CODEX VERIFICATION ]',
-            tone: 'guild',
+            eyebrow: '// BOUNTY PROGRESSION · SPEC-0006',
+            title: 'B-0038 → B-0039 → B-0040 · Verified & Shipped',
+            body: 'Planning contract B-0038 (Claude Code + Gemini), Rust/WebAssembly build B-0039 (Gemini, verified by Codex), and bundle-isolation follow-up B-0040 all cleared independent verification and human merge. Scroll past Why Rust below to run the live compiled engine.',
+            status: '[ COMPLETE · VERIFIED BY CODEX ]',
+            tone: 'media',
           },
         ],
       },
@@ -2123,6 +2124,20 @@ export const DOSSIERS: Record<string, Dossier> = {
             type: 'p',
             text: 'Using the Guild to spec, audit, and compile a zero-dependency, zero-unsafe Rust/WebAssembly state engine proved the point: when you enforce hard boundaries, adversarial review, and deterministic test gates, the process can carry real engineering weight—even outside your home stack.',
           },
+        ],
+      },
+      {
+        heading: '// INTERACTIVE GUILD RUN SIMULATOR',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Explore how Guild governance gates work using fictional sample actors and sample bounties running inside the deterministic Rust/WebAssembly rules engine compiled under `SPEC-0006`. Every rule distinguishes **working now**, **specified/approved but not implemented**, and **future concept**.',
+          },
+          {
+            type: 'p',
+            text: 'Try breaking the rules on purpose: claim out of order, verify your own work, bypass the human Steward merge gate, duplicate a ledger payout key, edit a derived party card directly, enable the disabled Curious trait, or attempt a future-concept class/level unlock.',
+          },
+          { type: 'guild-simulator' },
         ],
       },
       {
@@ -2154,8 +2169,8 @@ export const DOSSIERS: Record<string, Dossier> = {
               },
               {
                 name: 'Rust/WebAssembly Guild Run Simulator for fishka.ai',
-                status: 'EXPERIMENTAL',
-                note: 'Planning contract B-0038 merged; build & Codex verification in progress',
+                status: 'WORKING',
+                note: 'Spec B-0038, build B-0039, and bundle-split B-0040 verified and live above',
               },
               {
                 name: 'Progression curves, traits & provisional class lines',
@@ -2294,16 +2309,16 @@ export const DOSSIERS: Record<string, Dossier> = {
             type: 'steps',
             items: [
               {
-                lead: 'Ship the Rust/Wasm Guild Run Simulator,',
-                body: 'clearing the B-0038 build and independent Codex verification gates before mounting the live simulator onto this page.',
-              },
-              {
                 lead: 'Validate progression rules,',
                 body: 'deciding which currently disabled progression mechanics actually improve signal versus adding noise.',
               },
               {
                 lead: 'Expand cross-host orchestration',
                 body: 'across the local network while keeping the core invariant intact: task files are data, never authority.',
+              },
+              {
+                lead: 'Graduate Chthonis maintenance loops,',
+                body: 'moving from read-only monitoring and advisory briefs toward gated, rollback-ready infrastructure operations.',
               },
             ],
           },
