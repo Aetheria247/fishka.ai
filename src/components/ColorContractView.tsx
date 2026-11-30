@@ -61,13 +61,15 @@ export function ColorContractView({
 
       <section className="dossier-section">
         <h2 className="dossier-h2">// THE COLOR CONTRACT</h2>
-        <div className="essay-flow">
-          {dossier.contractIntro.map((para) => (
-            <p key={para.slice(0, 24)} className="essay-p">
-              {para}
-            </p>
-          ))}
-        </div>
+        {dossier.contractIntro.length > 0 ? (
+          <div className="essay-flow">
+            {dossier.contractIntro.map((para) => (
+              <p key={para.slice(0, 24)} className="essay-p">
+                {para}
+              </p>
+            ))}
+          </div>
+        ) : null}
         <div className="law-callout">
           <div className="law-discipline">{dossier.disciplineNote}</div>
           <p className="law-quote">{dossier.coreLaw}</p>
