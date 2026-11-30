@@ -826,6 +826,130 @@ code {
   padding: 1.5rem;
 }
 
+.who-card--me {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: radial-gradient(
+    ellipse 70% 80% at 22% 28%,
+    #291d35 0%,
+    #1c1623 55%,
+    var(--inset) 100%
+  );
+  border-color: color-mix(in srgb, var(--header-1) 40%, var(--elevated));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--header-1) 14%, transparent),
+    0 0 18px color-mix(in srgb, var(--header-1) 10%, transparent);
+}
+
+.who-me-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  overflow: hidden;
+  background: #23182d;
+}
+
+.who-me-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.who-me-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 58%,
+    color-mix(in srgb, var(--inset) 78%, transparent) 86%,
+    var(--inset) 100%
+  );
+  pointer-events: none;
+}
+
+.who-me-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.15rem 1.45rem 1.55rem;
+  margin-top: -2rem;
+}
+
+.who-me-p {
+  margin: 0 0 1rem;
+  color: var(--neutral);
+  font-size: var(--text-body);
+  line-height: 1.72;
+}
+
+.who-me-p:last-child {
+  margin-bottom: 0;
+}
+
+.who-me-closer {
+  color: var(--neutral);
+  font-weight: 500;
+}
+
+@media (min-width: 680px) {
+  .who-card--me {
+    padding: 0 1.75rem 1.65rem 0;
+  }
+
+  .who-card--me::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+
+  .who-me-media {
+    float: left;
+    width: 440px;
+    height: 440px;
+    max-height: none;
+    aspect-ratio: 1 / 1;
+    margin: 0 0 0.5rem 0;
+    background: transparent;
+    shape-outside: polygon(
+      0% 0%,
+      58% 0%,
+      62% 16%,
+      70% 24%,
+      70% 62%,
+      86% 74%,
+      92% 100%,
+      0% 100%
+    );
+    shape-margin: 18px;
+  }
+
+  .who-me-photo {
+    -webkit-mask-image:
+      linear-gradient(to right, #000 0%, #000 66%, transparent 98%),
+      linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, #000 0%, #000 66%, transparent 98%),
+      linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .who-me-media::after {
+    display: none;
+  }
+
+  .who-me-content {
+    position: static;
+    margin-top: 0;
+    padding: 1.55rem 0 0 1.5rem;
+    text-shadow: 0 1px 10px rgba(13, 12, 15, 0.65);
+  }
+}
+
 .who-card--vault {
   --glow: var(--vault);
   border-color: color-mix(in srgb, var(--glow) 70%, var(--elevated));

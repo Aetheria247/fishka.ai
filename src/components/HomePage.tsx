@@ -488,23 +488,39 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
 
         <div className="card-stack card-stack--lg">
           {/* Me */}
-          <div className="who-card">
-            <div className="who-eyebrow tone-header">// THE HUMAN</div>
-            <h3 className="who-title">Me</h3>
-            <div className="prose-stack" style={{ marginBottom: 0 }}>
-              <p>
-                I did not arrive in software and systems engineering by the usual
-                conveyor belt. I spent twenty years in customer service—living on
-                the fault line between what organizations think their systems do
-                and what real people actually experience when things go sideways.
+          <div className="who-card who-card--me">
+            <div className="who-me-media">
+              <img
+                src="/images/scottie.webp"
+                alt="Portrait of Scottie"
+                className="who-me-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="who-me-content">
+              <div className="who-eyebrow tone-header">// THE HUMAN</div>
+              <h3 className="who-title">Me</h3>
+              <p className="who-me-p">
+                I didn&rsquo;t come to systems engineering through a standard
+                CS pipeline. I spent twenty years in customer service—working
+                the fault line between what organizations believe their tools
+                do and what real people actually deal with when those tools
+                fail.
               </p>
-              <p>
-                That background turns out to be an unexpectedly sharp lens for
-                engineering. When I build interfaces, memory pipelines, or agent
-                governance, I am rarely asking &ldquo;what looks impressive in a
-                demo?&rdquo; I am asking &ldquo;where will this break
-                someone&apos;s trust, trap them in a loop, or hide the lever they
-                need to pull?&rdquo;
+              <p className="who-me-p">
+                That fault line is an unforgiving engineering lens. I build
+                across the full stack—from interface grammar down to local
+                inference and wire audits—because the failures that break human
+                trust almost never stay politely inside one layer. When I
+                design a workspace, a memory pipeline, or an agent workflow,
+                I&rsquo;m not asking what demos well. I&rsquo;m asking where a
+                real person gets trapped in a loop, loses visibility, or has
+                the lever hidden from them.
+              </p>
+              <p className="who-me-p who-me-closer">
+                Fishka is where I build the answers in public—real code, real
+                hardware, and receipts.
               </p>
             </div>
           </div>
