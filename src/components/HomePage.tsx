@@ -254,7 +254,7 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
             </div>
           </a>
 
-          <a {...linkCardProps('/doing/document-processing')}>
+          <a {...linkCardProps('/doing/document-processing', 'dossier-card--media')}>
             <div className="card-top">
               <div className="card-tags">
                 <span className="badge badge--media">STRUCTURED DATA</span>
@@ -283,7 +283,7 @@ export function HomePage({ onNavigate, onNavigateSection }: HomePageProps) {
             </div>
           </a>
 
-          <a {...linkCardProps('/doing/wirewench')}>
+          <a {...linkCardProps('/doing/wirewench', 'dossier-card--wire')}>
             <div className="card-top">
               <div className="card-tags">
                 <span className="badge badge--wire">WIRE &amp; ROUTING AUDIT</span>

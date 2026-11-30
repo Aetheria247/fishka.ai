@@ -680,6 +680,22 @@ code {
   color: var(--guild);
 }
 
+.dossier-card--media {
+  --glow: var(--media);
+}
+
+.dossier-card--media:hover .card-title {
+  color: var(--media);
+}
+
+.dossier-card--wire {
+  --glow: var(--wire);
+}
+
+.dossier-card--wire:hover .card-title {
+  color: var(--wire);
+}
+
 .telemetry-box--header,
 .telemetry-box--media,
 .telemetry-box--wire,
