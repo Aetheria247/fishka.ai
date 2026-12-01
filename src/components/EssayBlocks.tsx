@@ -1,7 +1,31 @@
-import { Suspense, lazy, type MouseEvent } from 'react'
+import {
+  Suspense,
+  lazy,
+  useSyncExternalStore,
+  type MouseEvent,
+  type ReactNode,
+} from 'react'
 import { statusToneFor, type EssayBlock } from '../data/dossiers'
 import { FishTankNasIcon } from './FishTankNasIcon'
 import { RichText } from './RichText'
+
+const emptySubscribe = () => () => {}
+
+function ClientOnly({
+  fallback,
+  children,
+}: {
+  fallback: ReactNode
+  children: ReactNode
+}) {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  )
+  if (!isClient) return <>{fallback}</>
+  return <Suspense fallback={fallback}>{children}</Suspense>
+}
 
 const NegotiationWireDemo = lazy(() =>
   import('./NegotiationWireDemo').then((m) => ({
@@ -91,50 +115,83 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
 
         if (block.type === 'negotiation-wire') {
           return (
-            <Suspense key={`nw-${idx}`} fallback={null}>
+            <ClientOnly
+              key={`nw-${idx}`}
+              fallback={
+                <section
+                  className="telemetry-box telemetry-box--wire"
+                  role="region"
+                  aria-label="Negotiation Wire Interactive Demo"
+                >
+                  Interactive Negotiation Wire diagnostic demo (loads in browser).
+                </section>
+              }
+            >
               <NegotiationWireDemo />
-            </Suspense>
+            </ClientOnly>
           )
         }
 
         if (block.type === 'context-cascade') {
           return (
-            <Suspense key={`cc-${idx}`} fallback={null}>
+            <ClientOnly
+              key={`cc-${idx}`}
+              fallback={
+                <section
+                  className="telemetry-box telemetry-box--chrome"
+                  role="region"
+                  aria-label="Context Cascade Interactive Demo"
+                >
+                  Interactive .dirrc / .chatrc Context Cascade demo (loads in browser).
+                </section>
+              }
+            >
               <ContextCascadeDemo />
-            </Suspense>
+            </ClientOnly>
           )
         }
 
         if (block.type === 'doc-processing') {
           return (
-            <Suspense key={`dp-${idx}`} fallback={null}>
+            <ClientOnly
+              key={`dp-${idx}`}
+              fallback={
+                <section
+                  className="telemetry-box telemetry-box--media"
+                  role="region"
+                  aria-label="Two-Stage TOC Retrieval Interactive Demo"
+                >
+                  Interactive Two-Stage TOC Retrieval demo (loads in browser).
+                </section>
+              }
+            >
               <DocProcessingDemo />
-            </Suspense>
+            </ClientOnly>
           )
         }
 
         if (block.type === 'guild-simulator') {
           return (
-            <Suspense
+            <ClientOnly
               key={`gs-${idx}`}
               fallback={
                 <section
-                  className="telemetry-box"
+                  className="telemetry-box telemetry-box--guild"
                   role="region"
                   aria-label="Guild Run Simulator"
                 >
-                  Loading simulator…
+                  Interactive Rust/WebAssembly Guild Run Simulator (loads in browser).
                 </section>
               }
             >
               <GuildSimulator />
-            </Suspense>
+            </ClientOnly>
           )
         }
 
         if (block.type === 'chthonis-arch') {
           return (
-            <Suspense
+            <ClientOnly
               key={`ch-arch-${idx}`}
               fallback={
                 <section
@@ -142,12 +199,12 @@ export function EssayBlocks({ blocks, onNavigate }: EssayBlocksProps) {
                   role="region"
                   aria-label="Chthonis Logical Architecture"
                 >
-                  Loading logical architecture…
+                  Interactive Chthonis Logical Architecture topology (Blue, Tessi, BubbleForge, FishTank, Eggs).
                 </section>
               }
             >
               <ChthonisArchitectureDemo />
-            </Suspense>
+            </ClientOnly>
           )
         }
 

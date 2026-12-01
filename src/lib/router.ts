@@ -8,9 +8,13 @@ export function normalizePath(pathname: string): string {
   return trimmed.startsWith('/') ? trimmed : `/${trimmed}`
 }
 
-export function useRouter() {
+export function useRouter(initialRoute?: string) {
   const [route, setRoute] = useState<string>(() =>
-    normalizePath(window.location.pathname),
+    initialRoute !== undefined
+      ? normalizePath(initialRoute)
+      : typeof window !== 'undefined'
+        ? normalizePath(window.location.pathname)
+        : '/',
   )
   const [activeSection, setActiveSection] = useState<SectionId | null>(null)
 

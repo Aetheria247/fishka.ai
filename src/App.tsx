@@ -8,9 +8,13 @@ import { useRouter, type SectionId } from './lib/router'
 
 const SECTION_IDS: SectionId[] = ['thinking', 'doing', 'building', 'who']
 
-export function App() {
+interface AppProps {
+  initialRoute?: string
+}
+
+export function App({ initialRoute }: AppProps = {}) {
   const { route, activeSection, setActiveSection, navigate, navigateToSection } =
-    useRouter()
+    useRouter(initialRoute)
   const [toastMsg, setToastMsg] = useState<string>('')
   const [toastVisible, setToastVisible] = useState<boolean>(false)
   const toastTimer = useRef<number | null>(null)
