@@ -2272,7 +2272,7 @@ export const DOSSIERS: Record<string, Dossier> = {
                 specs: 'Lenovo ThinkStation PGX · NVIDIA GB10 Grace Blackwell · 128GB unified memory',
                 desc: 'Compact, dedicated AI workstation for exploring larger local models and inference workloads.',
                 accent: '#FF81C8',
-                status: 'COMING SOON',
+                status: 'ONLINE',
                 sprite: '/images/chthonis/eggs.webp',
               },
               {

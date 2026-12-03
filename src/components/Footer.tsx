@@ -118,6 +118,9 @@ export function Footer({ route, onNavigate, onNavigateSection }: FooterProps) {
               <br />
               Built to explain, not to sell.
             </p>
+            <a href="mailto:hello@fishka.ai" className="colophon-contact">
+              hello@fishka.ai
+            </a>
           </div>
 
           <div className="footer-beacon-slot">

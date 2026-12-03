@@ -89,16 +89,15 @@ const NODES: FleetNode[] = [
   {
     id: 'eggs',
     posClass: 'ch-pos-eggs',
-    comingSoon: true,
     accent: '#FF81C8',
     sprite: '/images/chthonis/eggs.webp',
     name: 'Eggs',
     alias: '— Dedicated AI Compute',
     specs: 'Lenovo ThinkStation PGX · GB10 · 128GB',
     role: 'Dedicated local inference & larger model workloads',
-    readoutName: 'Eggs — Dedicated AI Compute (Planned)',
+    readoutName: 'Eggs — Dedicated AI Compute',
     access: 'Lenovo ThinkStation PGX · GB10 · 128GB unified memory',
-    trust: 'Queued for 12U rack consolidation; isolated local model workloads',
+    trust: 'Dedicated local inference & larger model workloads; isolated AI compute node',
   },
 ]
 
@@ -106,7 +105,7 @@ const LINKS: TopologyLink[] = [
   { id: 'blue-tessi', from: 'blue', to: 'tessi', color: '#FF81C8', dashed: false, pulse: true },
   { id: 'blue-bubble', from: 'blue', to: 'bubble', color: '#F9AB79', dashed: false, pulse: true },
   { id: 'blue-fishtank', from: 'blue', to: 'fishtank', color: '#42D9C8', dashed: false, pulse: true },
-  { id: 'blue-eggs', from: 'blue', to: 'eggs', color: '#FF81C8', dashed: true, pulse: false },
+  { id: 'blue-eggs', from: 'blue', to: 'eggs', color: '#FF81C8', dashed: false, pulse: true },
   { id: 'tessi-fish', from: 'tessi', to: 'fishtank', color: '#42D9C8', dashed: false, pulse: true },
   { id: 'tessi-bubble', from: 'tessi', to: 'bubble', color: '#B378FF', dashed: false, pulse: false },
 ]
