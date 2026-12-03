@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import react from '@vitejs/plugin-react'
+import { build as viteBuild } from 'vite'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
@@ -85,6 +87,19 @@ async function main() {
   if (!fs.existsSync(templatePath)) {
     throw new Error(`Missing client build template: ${templatePath}`)
   }
+
+  // Build SSR entry in an isolated Vite config so external build plugins
+  // cannot override the Node SSR target.
+  await viteBuild({
+    root: rootDir,
+    configFile: false,
+    plugins: [react()],
+    build: {
+      ssr: path.join(rootDir, 'src/entry-server.tsx'),
+      outDir: ssrDir,
+      emptyOutDir: true,
+    },
+  })
 
   const ssrEntryPath = path.join(ssrDir, 'entry-server.js')
   if (!fs.existsSync(ssrEntryPath)) {
